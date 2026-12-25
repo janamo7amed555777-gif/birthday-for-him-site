@@ -4,6 +4,7 @@ const passwordForm = document.querySelector("#passwordForm");
 const passwordInput = document.querySelector("#passwordInput");
 const passwordError = document.querySelector("#passwordError");
 const siteContent = document.querySelector("#siteContent");
+const celebrationRain = document.querySelector("#celebrationRain");
 
 async function hashPassword(value) {
   const bytes = new TextEncoder().encode(value);
@@ -13,11 +14,33 @@ async function hashPassword(value) {
     .join("");
 }
 
+function startCelebrationRain() {
+  const decorations = ["🌸", "💗", "🌷", "💖", "🌸", "💕"];
+
+  for (let index = 0; index < 36; index += 1) {
+    const particle = document.createElement("span");
+    const delay = Math.random() * 1.2;
+    const duration = 4 + Math.random() * 2;
+
+    particle.className = "celebration-particle";
+    particle.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.setProperty("--particle-size", `${18 + Math.random() * 18}px`);
+    particle.style.setProperty("--fall-delay", `${delay}s`);
+    particle.style.setProperty("--fall-duration", `${duration}s`);
+    particle.style.setProperty("--drift", `${Math.random() * 160 - 80}px`);
+    particle.style.setProperty("--spin", `${Math.random() * 360 - 180}deg`);
+    celebrationRain.appendChild(particle);
+    window.setTimeout(() => particle.remove(), (delay + duration) * 1000);
+  }
+}
+
 async function unlockSite() {
   passwordScreen.classList.add("hidden");
   siteContent.hidden = false;
   sessionStorage.setItem("birthdayUnlocked", "true");
   passwordInput.blur();
+  startCelebrationRain();
 }
 
 if (sessionStorage.getItem("birthdayUnlocked") === "true") {
