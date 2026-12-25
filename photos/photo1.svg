@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#3b252d"/><stop offset="1" stop-color="#191114"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="400" cy="290" r="118" fill="none" stroke="#ed9aa7" stroke-width="3" stroke-dasharray="8 12" opacity=".55"/>
+  <text x="400" y="292" text-anchor="middle" fill="#ffd8df" font-family="Georgia" font-size="38">Your photo</text>
+  <text x="400" y="338" text-anchor="middle" fill="#dcbfca" font-family="Arial" font-size="18" letter-spacing="4">HERE</text>
+</svg>
