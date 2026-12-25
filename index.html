@@ -7,6 +7,24 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="password-screen" id="passwordScreen" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+    <form class="password-card" id="passwordForm">
+      <p class="eyebrow">A special surprise</p>
+      <h2 id="passwordTitle">Enter the secret code</h2>
+      <input
+        id="passwordInput"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        aria-label="Password"
+        required
+      >
+      <p class="password-error" id="passwordError" role="alert"></p>
+      <button type="submit">Open the surprise</button>
+    </form>
+  </div>
+
+  <div class="site-content" id="siteContent" hidden>
   <div class="hearts" aria-hidden="true">
     <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
   </div>
@@ -48,6 +66,7 @@
 
   </main>
 
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
