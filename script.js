@@ -8,7 +8,6 @@ const memories = [
 ];
 
 const gallery = document.querySelector("#gallery");
-const savedPhotos = JSON.parse(localStorage.getItem("birthdayPhotos") || "{}");
 
 memories.forEach((caption, index) => {
   const number = index + 1;
@@ -19,45 +18,12 @@ memories.forEach((caption, index) => {
   card.innerHTML = `
     <div class="photo-frame">
       <img
-        src="${savedPhotos[number] || `photos/photo${number}.svg`}"
+        src="photos/photo${number}.jpeg"
         alt="Birthday memory ${number}"
       >
-      <label class="upload-button" aria-label="Change photo ${number}">
-        Change photo
-        <input type="file" accept="image/*" data-photo="${number}">
-      </label>
     </div>
     <p class="caption">${caption}</p>
   `;
 
   gallery.appendChild(card);
-});
-
-document.querySelectorAll('input[type="file"]').forEach((input) => {
-  input.addEventListener("change", (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const number = event.target.dataset.photo;
-      const img = event.target.closest(".photo-frame").querySelector("img");
-      img.src = reader.result;
-
-      const latestPhotos = JSON.parse(localStorage.getItem("birthdayPhotos") || "{}");
-      latestPhotos[number] = reader.result;
-
-      try {
-        localStorage.setItem("birthdayPhotos", JSON.stringify(latestPhotos));
-      } catch {
-        alert("This photo is too large to save in the browser. Please use a smaller image.");
-      }
-    };
-    reader.readAsDataURL(file);
-  });
-});
-
-document.querySelector("#resetPhotos").addEventListener("click", () => {
-  localStorage.removeItem("birthdayPhotos");
-  window.location.reload();
 });

@@ -236,25 +236,6 @@ h1 {
   white-space: pre-line;
 }
 
-.reset-button {
-  display: block;
-  margin: 42px auto 0;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 0.78rem;
-  padding: 10px 16px;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.reset-button:hover {
-  color: var(--text);
-  border-color: var(--accent);
-}
-
 .hearts {
   position: fixed;
   inset: 0;
